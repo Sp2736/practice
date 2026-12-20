@@ -7,13 +7,16 @@
  * - Solution Origin: Human written logic.
  *
  * @details
- * Given an absolute Unix-style path, simplify it to its canonical path.
+ * Given an absolute path for a Unix-style file system, simplify it to its canonical path.
+ * A canonical path starts with a single slash, uses one slash to separate directory names,
+ * and does not end with a slash unless it is the root path.
  *
- * Algorithm: Vector of Directories
+ * Algorithm: Vector as a Stack
  * - Split the path on '/' and ignore empty components and ".".
  * - For "..", remove the most recently stored directory when one exists.
  * - Store all other directory names in a vector.
- * - Append the remaining components in order, inserting one '/' between each.
+ * - Append the remaining components in order, inserting one '/' before each component.
+ * - Return "/" if there are no remaining directory components.
  *
  * Time Complexity:  O(N) - Each path character is processed a constant number of times.
  * Space Complexity: O(N) - The directory vector and result store path data.
@@ -31,7 +34,7 @@ public:
     /**
      * @brief Simplifies an absolute Unix-style path.
      * @param path Input absolute path.
-     * @return string Canonical path beginning with '/'.
+     * @return string Canonical path.
      */
     string simplifyPath(string path) {
         vector<string> directories;
